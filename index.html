@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de Jogos IA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Página de Login -->
+    <div id="login-page" class="page active">
+        <div class="login-container">
+            <h1>Portfólio de Jogos IA</h1>
+            <div class="login-options">
+                <div class="login-card" id="admin-login">
+                    <h2>Administrador</h2>
+                    <div class="tabs" id="admin-tabs">
+                        <button class="tab-button active" data-tab="admin-login-tab">Login</button>
+                        <button class="tab-button" id="admin-register-tab-button" data-tab="admin-register-tab">Cadastrar</button>
+                    </div>
+                    
+                    <div id="admin-login-tab" class="tab-content active">
+                        <form id="admin-login-form">
+                            <div class="form-group">
+                                <label for="admin-username">Usuário</label>
+                                <input type="text" id="admin-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-password">Senha</label>
+                                <input type="password" id="admin-password" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Entrar</button>
+                        </form>
+                    </div>
+                    
+                    <div id="admin-register-tab" class="tab-content">
+                        <form id="admin-register-form">
+                            <div class="form-group">
+                                <label for="new-admin-username">Usuário</label>
+                                <input type="text" id="new-admin-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-admin-password">Senha</label>
+                                <input type="password" id="new-admin-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-admin-password">Confirmar Senha</label>
+                                <input type="password" id="confirm-admin-password" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Cadastrar Administrador</button>
+                        </form>
+                    </div>
+                    <p id="admin-message" class="message"></p>
+                </div>
+                <div class="login-card" id="user-login">
+                    <h2>Usuário Comum</h2>
+                    <div class="tabs">
+                        <button class="tab-button active" data-tab="user-login-tab">Login</button>
+                        <button class="tab-button" data-tab="user-register-tab">Cadastrar</button>
+                    </div>
+                    
+                    <div id="user-login-tab" class="tab-content active">
+                        <form id="user-login-form">
+                            <div class="form-group">
+                                <label for="user-username">Usuário</label>
+                                <input type="text" id="user-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-password">Senha</label>
+                                <input type="password" id="user-password" required>
+                            </div>
+                            <button type="submit" class="btn-secondary">Entrar</button>
+                        </form>
+                    </div>
+                    
+                    <div id="user-register-tab" class="tab-content">
+                        <form id="user-register-form">
+                            <div class="form-group">
+                                <label for="new-user-username">Usuário</label>
+                                <input type="text" id="new-user-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-user-password">Senha</label>
+                                <input type="password" id="new-user-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-user-password">Confirmar Senha</label>
+                                <input type="password" id="confirm-user-password" required>
+                            </div>
+                            <button type="submit" class="btn-secondary">Cadastrar</button>
+                        </form>
+                    </div>
+                    <p id="user-message" class="message"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Principal -->
+    <div id="main-page" class="page">
+        <header>
+            <h1>Portfólio de Jogos IA</h1>
+            <div class="user-info">
+                <span id="user-greeting"></span>
+                <button id="logout-btn" class="btn-logout">Sair</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Área de Administração (visível apenas para admin) -->
+            <div id="admin-panel" class="admin-panel hidden">
+                <h2>Painel Administrativo</h2>
+                <div class="admin-actions">
+                    <button id="create-quiz-btn" class="btn-primary">Criar Novo Quiz</button>
+                </div>
+            </div>
+
+            <!-- Histórico do Usuário -->
+            <div id="user-history" class="user-history hidden">
+                <h2>Seu Histórico</h2>
+                <div id="history-list" class="history-list">
+                    <!-- Histórico será carregado aqui -->
+                </div>
+            </div>
+
+            <!-- Lista de Jogos -->
+            <section id="games-section">
+                <div class="section-header">
+                    <h2>Jogos Disponíveis</h2>
+                    <div id="user-message-area" class="user-message-area hidden">
+                        <p>Para criar novos quizzes, faça login como administrador.</p>
+                    </div>
+                </div>
+                <div id="games-list" class="games-grid">
+                    <!-- Os jogos serão carregados dinamicamente aqui -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para Criar/Editar Quiz -->
+    <div id="quiz-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Criar Novo Quiz</h2>
+                <button id="close-modal" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="quiz-form">
+                    <div class="form-group">
+                        <label for="quiz-title">Título do Quiz</label>
+                        <input type="text" id="quiz-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quiz-description">Descrição</label>
+                        <textarea id="quiz-description" rows="3" required></textarea>
+                    </div>
+                    
+                    <div id="questions-container">
+                        <!-- As perguntas serão adicionadas dinamicamente aqui -->
+                    </div>
+                    
+                    <button type="button" id="add-question" class="btn-secondary">Adicionar Pergunta</button>
+                    
+                    <div class="modal-actions">
+                        <button type="submit" class="btn-primary">Salvar Quiz</button>
+                        <button type="button" id="cancel-quiz" class="btn-secondary">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Jogar Quiz -->
+    <div id="play-quiz-modal" class="modal hidden">
+        <div class="modal-content quiz-play">
+            <div class="modal-header">
+                <h2 id="quiz-play-title">Quiz</h2>
+                <button id="close-play-modal" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="quiz-play-area">
+                    <div id="question-counter">Pergunta 1 de <span id="total-questions">0</span></div>
+                    <h3 id="question-text">Pergunta</h3>
+                    <div id="options-container" class="options-grid">
+                        <!-- As opções serão carregadas dinamicamente aqui -->
+                    </div>
+                    <div id="feedback" class="feedback hidden"></div>
+                    <div class="quiz-actions">
+                        <button id="next-question" class="btn-primary hidden">Próxima Pergunta</button>
+                        <button id="finish-quiz" class="btn-primary hidden">Finalizar Quiz</button>
+                    </div>
+                </div>
+                <div id="quiz-results" class="hidden">
+                    <h3>Resultado do Quiz</h3>
+                    <p>Você acertou <span id="correct-answers">0</span> de <span id="total-answers">0</span> perguntas!</p>
+                    <button id="play-again" class="btn-primary">Jogar Novamente</button>
+                    <button id="close-results" class="btn-secondary">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
